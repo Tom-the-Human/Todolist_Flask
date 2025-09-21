@@ -29,7 +29,7 @@ body > header .actions {
 }
 
 body > header .actions a {
-  -webkit-transition: color 200ms ease;
+  transition: color 200ms ease;
   -moz-transition: color 200ms ease;
   -o-transition: color 200ms ease;
 }
@@ -46,13 +46,13 @@ body > header .actions a.add:before {
   vertical-align: -6px;
   content: "";
   background: transparent url("../images/icon_add.png") 0 0 no-repeat;
-  -webkit-transition: transform 200ms linear;
+  transition: transform 200ms linear;
   -moz-transition: transform 200ms linear;
   -o-transition: transform 200ms linear;
 }
 
 body > header .actions a.add:hover:before {
-  -webkit-transform: rotate(90deg);
+  transform: rotate(90deg);
   -moz-transform: rotate(90deg);
   filter: progid:DXImageTransform.Microsoft.BasicImage(rotation=1);
 }
@@ -105,9 +105,9 @@ form input[type="submit"] {
   border: none;
   border-radius: 8px;
   background: #dd5f4f;
-  -webkit-appearance: none;
+  appearance: none;
   -moz-appearance: none;
-  -webkit-transition: background-color 200ms ease;
+  transition: background-color 200ms ease;
   -moz-transition: background-color 200ms ease;
   -o-transition: background-color 200ms ease;
 }
@@ -119,7 +119,7 @@ form input[type="submit"]:hover {
 
 form fieldset.actions a {
   color: #666666;
-  -webkit-transition: color 200ms ease;
+  transition: color 200ms ease;
   -moz-transition: color 200ms ease;
   -o-transition: color 200ms ease;
 }
@@ -275,7 +275,7 @@ form fieldset.actions a:hover {
 }
 
 #todos header ul a.edit {
-  -webkit-transition: background-color 200ms ease;
+  transition: background-color 200ms ease;
   -moz-transition: background-color 200ms ease;
   -o-transition: background-color 200ms ease;
 }
@@ -297,9 +297,8 @@ form fieldset.actions a:hover {
   color: #3f3f3f;
   font: normal 20px "PT Sans", Helvetica, Arial, sans-serif;
   cursor: pointer;
-  -webkit-transition: color 200ms ease;
-  -moz-transition: color 200ms ease;
-  -o-transition: color 200ms ease;
+  transition: color 200ms ease;
+  transform: color 200ms ease;
 }
 
 #todos header ul button:before {
