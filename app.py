@@ -113,9 +113,22 @@ def complete_all(list_id):
     session.modified = True
     return redirect(url_for('show_list', list_id=list_id))
 
-@app.route("lists/<list_id>/edit", methods=["POST"])
+@app.route("/lists/<list_id>/edit", methods=["POST"])
+#FIXME
 def edit_list(list_id):
-    pass
+    lst = find_list_by_id(list_id, session['lists'])
+    title = request.form["list_title"].strip()
+
+    error = error_for_list_title(title, session['lists'])
+    if error:
+        flash(error, 'error')
+        return render_template('edit_list.html', title=title)
+
+    lst['title'] = title
+
+    flash("The list title has been updated.", "success")
+    session.modified = True
+    return redirect(url_for('show_list', list_id=list_id))
 
 
 @app.route('/print_session_content')
