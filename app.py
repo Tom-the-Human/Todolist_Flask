@@ -6,10 +6,11 @@ from functools import wraps
 from todos.utils import (
     error_for_list_title, error_for_todo_title, todos_remaining,
     find_list_by_id, find_todo_by_id, find_todo_index_by_id,
-    is_list_completed, sort_items, is_todo_completed
+    is_list_completed, sort_items, is_todo_completed,
 )
 from uuid import uuid4
 from werkzeug.exceptions import NotFound
+import os
 
 app = Flask(__name__)
 app.secret_key="secret1"
@@ -98,10 +99,7 @@ def add_todo(lst, list_id):
         'completed': False
         }
 
-    for todo_list in session['lists']:
-        if todo_list["id"] == list_id:
-            todo_list["todos"].append(todo)
-            lst = todo_list
+    lst['todos'].append(todo)
 
     flash("Todo successfully added!", "success")
     session.modified = True
@@ -170,9 +168,8 @@ def delete_list(lst, list_id):
     return redirect(url_for('get_lists'))
 
 
-@app.route('/print_session_content')
-def print_session():
-    return session['lists']
-
 if __name__ == "__main__":
-    app.run(debug=True, port=5003)
+    if os.environ.get('FLASK_ENV') == 'production':
+        app.run(debug=False)
+    else:
+        app.run(debug=True, port=5003)
