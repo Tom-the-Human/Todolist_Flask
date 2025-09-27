@@ -18,3 +18,20 @@ def find_todo_index_by_id(todo_id, todos):
     for todo in todos:
         if todo['id'] == todo_id:
             return todos.index(todo)
+
+def todos_remaining(lst):
+    return sum(1 for todo in lst['todos'] if not todo['completed'])
+
+def is_todo_completed(todo):
+    return todo['completed']
+
+def is_list_completed(lst):
+    return len(lst['todos']) > 0 and todos_remaining(lst) == 0
+
+def sort_items(items, select_completed):
+    sorted_items = sorted(items, key=lambda lst: lst['title'].lower())
+
+    incomplete_items = [lst for lst in sorted_items if not select_completed(lst)]
+    complete_items = [lst for lst in sorted_items if select_completed(lst)]
+
+    return incomplete_items + complete_items
